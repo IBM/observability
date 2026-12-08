@@ -1,0 +1,1776 @@
+{
+  "id": "XGScelcIMUg70tudSHxrs",
+  "name": "CE Fleets Overview",
+  "description": "Use this dashboard to monitor 1 or more fleets.",
+  "layout": {
+    "sections": [
+      {
+        "id": {
+          "value": "94c69dca-21a1-4322-8bd9-8ad783b23e57"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "0173f5e8-36ff-42ce-8aa3-a4376083e285"
+            },
+            "appearance": {
+              "height": 20
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "cc3c95b9-d4da-4241-aeae-396e3b1e0536"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## **Code Engine Fleets Overview**\n\nUse this dashboard to view and monitor Code Engine fleets in IBM Cloud.\n\nIBM Cloud® Code Engine is a fully managed, serverless platform for running containerized applications, functions, jobs, and fleets. Whether you're hosting web applications and APIs, processing events, running batch jobs, or executing large-scale compute-intensive workloads in single-tenant environments, Code Engine automatically manages the underlying infrastructure and scaling. It can even build container images directly from your source code, enabling you to focus on innovation instead of platform operations.\n\n\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "7e972418-d14d-4994-b540-d1e575c42297"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Table of Contents\n\n1. ***Fleets Overview***: Use this section to get a high level view on fleets in the account.\n2. ***Fleets reporting errors***: Use this section to monitor fleet error logs in IBM Cloud.\n3. ***Fleets reporting warnings***: Use this section to monitor fleet warning logs in IBM Cloud.\n4. ***Fleets reporting info logs***: Use this section to monitor fleet info logs in IBM Cloud.\n5. **Appendix**: See more information on terminology and fields, and links to related documentation.\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Table of Contents",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "1bbc683a-05b0-4977-8b56-c5d9672f7eae"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "c6b3e42f-ef2c-4fc5-9969-41b5ee483a41"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "61de55d0-9ead-4ca6-88de-461b8219f068"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Pre-requisites\n\n* You must have a Cloud Object Storage data bucket attached to the instance. For more information, see [About buckets](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-about-bucket).\n* You must have configured IBM Cloud Logs Routing to route platform logs in the account to this IBM Cloud Log instance. For more information, see [Getting started with IBM Cloud Logs Routing](https://cloud.ibm.com/docs/logs-router?topic=logs-router-getting-started-v3).\n* You must select 1 or more projects where you run fleets.\n* You must select 1 or more fleet IDS.\n* You must have configured **TCO policies** to send platform logs to the **Analyze and Alert data pipeline** or the **Priority Insights data pipeline**. For more information, see [Configuring the TCO Optimizer](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-tco-optimizer).\n* You must setup Observability for Fleets. For more information, see [Setting up observability for fleets](/docs/codeengine?topic=codeengine-fleet-observability#log-perm).\n\n> **Note: This dashboard is pre-configured to use data in Analyze and Alert.**\n> You can update the dashboard to use data in Priority Insights only by changing the source of data that feeds into a widget. For more information, see [Changing the data source for all widgets defined in a dashboard](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-create_dashboards#chng_dashb_source).\n\n> **Note: To view log fields used by fleets,  see [Viewing logs and monitoring data for fleets](/docs/codeengine?topic=codeengine-fleet-observability-view#log-view).**\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Start using this Dashboard",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "355d7c55-a660-4b05-b7e1-c924306bb657"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "f90a624d-d986-45e7-a601-7b22e73e9e51"
+            },
+            "appearance": {
+              "height": 10
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "cf8d290a-0e3f-4c36-a1c9-84095167a1a2"
+                },
+                "title": "Errors",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == ERROR |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "ce56dce4-b80e-4153-adf6-cc2b551487ac"
+                },
+                "title": "Warnings",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == WARNING |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-yellow-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "0c7587bd-516c-46cc-8ec4-fa88d2790b75"
+                },
+                "title": "Info",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == INFO |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "e5c4276c-0802-432c-86fa-f50380d61ad2"
+            },
+            "appearance": {
+              "height": 13
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "275c5dfa-93f5-4a04-917c-b1954b5d5d8b"
+                },
+                "title": "Regions",
+                "description": "Regions where fleets are running.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\ncountby $d.codeengine.region as Regions "
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "Regions"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "bd09fdbc-ec7a-4511-bb2b-3e79640a9fb6"
+                },
+                "title": "Projects running fleets",
+                "description": "Projects running jobs.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\ndistinct $d.codeengine.project as Projects "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.Projects",
+                        "width": 200
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "8fd13fe2-4220-4b3e-b30b-172a800da3a3"
+                },
+                "title": "Logs per Fleet Project",
+                "description": "Number of projects that are configured in the IBM Cloud account.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\ncountby $d.codeengine.region, $d.codeengine.project as Project"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "codeengine.region",
+                          "Project"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "3de664ae-97c9-4783-bd3e-9eedec41a17a"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "3de711b2-4f29-4dae-9d6e-0614a8601a36"
+                },
+                "title": "All Logs",
+                "description": "Number of projects that are configured in the IBM Cloud account.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet'|\nchoose $d.codeengine.region as $d['Region'], $d.codeengine.project as $d['Project'], $d.codeengine.component as $d['Fleet'], $d.originator as $d['Originator'], $d.codeengine.subcomponentType as $d['Subcomponent Type'], $d.codeengine.subcomponent as $d['Subcomponent'], $d.message.message as $d['Message'] "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 164
+                      },
+                      {
+                        "field": "$d.Region",
+                        "width": 75
+                      },
+                      {
+                        "field": "$d.Project",
+                        "width": 164
+                      },
+                      {
+                        "field": "$d.Fleet",
+                        "width": 141
+                      },
+                      {
+                        "field": "$d.Subcomponent Type",
+                        "width": 107
+                      },
+                      {
+                        "field": "$d.Subcomponent",
+                        "width": 338
+                      },
+                      {
+                        "field": "$d.Originator",
+                        "width": 112
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 1390
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "f5c4ff90-71ad-4a89-9a06-0349186f8879"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "36ad02d3-4fa0-4854-9342-826a7efe2c10"
+                },
+                "title": "Code Engine originated fleet logs",
+                "description": "Number of projects that are configured in the IBM Cloud account.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.messageKey != null |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.originator == 'codeengine' |\nchoose $d.codeengine.region as $d['Region'], $d.codeengine.project as $d['Project'], $d.codeengine.component as $d['Fleet'], $d.originator as $d['Originator'], $d.codeengine.subcomponentType as $d['Subcomponent Type'], $d.codeengine.subcomponent as $d['Subcomponent'], $d.messageKey as $d['MessageKey'], $d.message.message as $d['Message'] "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 176
+                      },
+                      {
+                        "field": "$d.Region",
+                        "width": 83
+                      },
+                      {
+                        "field": "$d.Project",
+                        "width": 218
+                      },
+                      {
+                        "field": "$d.Fleet",
+                        "width": 155
+                      },
+                      {
+                        "field": "$d.Subcomponent Type",
+                        "width": 125
+                      },
+                      {
+                        "field": "$d.Subcomponent",
+                        "width": 342
+                      },
+                      {
+                        "field": "$d.MessageKey",
+                        "width": 327
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 722
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "ec5c856d-84a4-4314-be3d-81ad48a3de7d"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "8ae5865c-b321-4bbf-8344-99ade60edff4"
+                },
+                "title": "User originated fleet logs",
+                "description": "Number of projects that are configured in the IBM Cloud account.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.originator == 'user' |\nchoose $d.codeengine.region as $d['Region'], $d.codeengine.project as $d['Project'], $d.codeengine.component as $d['Fleet'], $d.originator as $d['Originator'], $d.codeengine.subcomponentType as $d['Subcomponent Type'], $d.codeengine.subcomponent as $d['Subcomponent'], $d.message.message as $d['Message'] "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 176
+                      },
+                      {
+                        "field": "$d.Region",
+                        "width": 83
+                      },
+                      {
+                        "field": "$d.Project",
+                        "width": 218
+                      },
+                      {
+                        "field": "$d.Fleet",
+                        "width": 95
+                      },
+                      {
+                        "field": "$d.Subcomponent Type",
+                        "width": 125
+                      },
+                      {
+                        "field": "$d.Subcomponent",
+                        "width": 164
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 1233
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Fleets Overview",
+            "description": "Use this section to get a high level view on fleets in the account.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "3455a8cc-3ef0-4fb0-9d88-64de872ecdc2"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "0c787741-7b3e-4c4f-8382-da8e5f37a119"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "9af86308-4740-443b-bacd-0e13f261f8c1"
+                },
+                "title": "Errors",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == ERROR |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": false,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_VALUE",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "6e0f5c54-a702-4fd0-982e-3087e9816099"
+                },
+                "title": "Failed task instances",
+                "description": "Logs reporting failures to run tasks.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.messageKey == 'codeengine.fleet-task-instance-failed' |\nfilter $m.severity == ERROR |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "39ecc49a-b9f9-44c5-aea5-397d1e375b9b"
+                },
+                "title": "Agent completed with errors",
+                "description": "Logs reporting agent completed with errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.messageKey == 'codeengine.fleet-agent-completed' |\nfilter $m.severity == ERROR |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "7327f907-d5e3-4963-b849-7dc3163d2807"
+            },
+            "appearance": {
+              "height": 17
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "1a1d2fc0-c160-483c-826a-7082d7856425"
+                },
+                "title": "Fleets reporting errors",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == ERROR |\ndistinct codeengine.component as $d['Fleet'], codeengine.fleetId"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.Fleet",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.codeengine.fleetId",
+                        "width": 200
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "62a5db20-dd54-458b-8d17-346c91ca633d"
+                },
+                "title": "Error logs by Fleet",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "barChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == ERROR |\ngroupby $d.codeengine.component as $d['Fleet'], $d.codeengine.project as $d['project']  agg count() as $d['count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "Fleet",
+                          "project"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "groupBy": {}
+                    },
+                    "xAxis": {
+                      "value": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "barValueDisplay": "BAR_VALUE_DISPLAY_UNSPECIFIED",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_SIDE"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "xAxisTimeFormat": "X_AXIS_TIME_FORMAT_AUTO"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "0d8eca12-33f4-4b31-822d-788ea69012a7"
+                },
+                "title": "Error logs by Originator",
+                "description": "Worker name that fails that leads to a a new worker being created for this fleet.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == ERROR |\ncountby $d.originator"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "originator"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "0690f95e-9518-43b6-bd80-c7386f28928e"
+                },
+                "title": "Task instance failures by exit status code",
+                "description": "Failures to run tasks by exit status code",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.messageKey == 'codeengine.fleet-task-instance-completed' |\nfilter $d.codeengine.exitCode != 0 |\ncountby $d.codeengine.component, $d.codeengine.exitCode"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "codeengine.component",
+                          "codeengine.exitCode"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "081a9ba1-5ad1-46f9-bbac-5cff328acc5f"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "5eb99324-ba55-480c-9a35-c073f21f2056"
+                },
+                "title": "Logs",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == ERROR "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 176
+                      },
+                      {
+                        "field": "$d.codeengine.region",
+                        "width": 80
+                      },
+                      {
+                        "field": "$d.codeengine.project",
+                        "width": 142
+                      },
+                      {
+                        "field": "$d.codeengine.component",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.originator",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.message.message",
+                        "width": 1019
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Fleets reporting errors",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "25b3fbd2-13d4-4ddd-9ca5-ef43af1598a9"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "73f9796d-809d-4409-880b-e194e5c77d69"
+            },
+            "appearance": {
+              "height": 16
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "7f5635b4-4b28-401f-932d-ad54184e47db"
+                },
+                "title": "Warnings",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == WARNING |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": false,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-yellow-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_VALUE",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "1609ddc1-04df-4c13-b3f2-59f1ef5f0e72"
+                },
+                "title": "Cannot start capacity",
+                "description": "Logs reporting failures to run tasks.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.codeengine.failureReason == 'cannot_start_capacity' |\nfilter $m.severity == WARNING |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-yellow-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4494f6a7-8492-486e-8cba-4bce1bbecccf"
+                },
+                "title": "Workers failing",
+                "description": "Worker name that fails that leads to a a new worker being created for this fleet.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $d.codeengine.failureReason == 'cannot_start_capacity' |\nfilter $d.message.message ~ 'A new worker will be created for this fleet' |\nfilter $m.severity == WARNING |\ndistinct $d.codeengine.workerName as $d['Worker Name'] |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-yellow-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "28c3cd75-a6eb-4bc7-9448-e62ebd5a7aac"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "221af624-55a6-4596-b4ec-edccf30d3a87"
+                },
+                "title": "Fleets reporting warnings",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == WARNING |\ndistinct codeengine.component as $d['Fleet'], codeengine.fleetId"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.Fleet",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.codeengine.fleetId",
+                        "width": 200
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "5b5ae8a8-9766-45e7-bd6c-38bd04f6f924"
+                },
+                "title": "Logs by Fleet",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "barChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == WARNING |\ngroupby $d.codeengine.component as $d['Fleet'], $d.codeengine.project as $d['Project']  agg count() as $d['count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "Fleet",
+                          "Project"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "groupBy": {}
+                    },
+                    "xAxis": {
+                      "value": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "barValueDisplay": "BAR_VALUE_DISPLAY_UNSPECIFIED",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_SIDE"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "xAxisTimeFormat": "X_AXIS_TIME_FORMAT_AUTO"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "5efd6300-3350-413c-a320-773c8249a984"
+                },
+                "title": "Warning logs by Originator",
+                "description": "Worker name that fails that leads to a a new worker being created for this fleet.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == WARNING |\ncountby $d.originator"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "originator"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "d02e760c-8fab-406f-9f5c-c78551acfc14"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "1a35b7ba-ed29-4cbd-b3bd-6c8b5af9b19a"
+                },
+                "title": "Logs for failure reason cannot_start_capacity",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == WARNING "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 176
+                      },
+                      {
+                        "field": "$d.codeengine.region",
+                        "width": 90
+                      },
+                      {
+                        "field": "$d.codeengine.project",
+                        "width": 216
+                      },
+                      {
+                        "field": "$d.codeengine.component",
+                        "width": 149
+                      },
+                      {
+                        "field": "$d.codeengine.subcomponentType",
+                        "width": 124
+                      },
+                      {
+                        "field": "$d.codeengine.subcomponent",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.originator",
+                        "width": 103
+                      },
+                      {
+                        "field": "$d.message.message",
+                        "width": 1055
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Fleets reporting warnings",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "48114a88-1a9d-4f57-8946-ca5d43a0696a"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "012dda47-d7ba-42c3-a115-155354ca64ad"
+            },
+            "appearance": {
+              "height": 17
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "9b6abaa9-4afe-467d-be18-ef0475afc7db"
+                },
+                "title": "INFO",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == INFO |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": false,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_VALUE",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "37664373-4ff5-4a97-8cf1-e3d071f54c50"
+                },
+                "title": "Fleets reporting info logs",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == INFO |\ndistinct $d.codeengine.component as $d['Fleet'], $d.codeengine.fleetId"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.Fleet"
+                      },
+                      {
+                        "field": "$d.codeengine.fleetId"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "81658472-c9a2-4215-85b5-4cd342503be4"
+                },
+                "title": "Logs by Fleet",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "barChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == INFO |\ngroupby $d.codeengine.component as $d['Fleet'], $d.codeengine.project as $d['Project']  agg count() as $d['count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "Fleet",
+                          "Project"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "groupBy": {}
+                    },
+                    "xAxis": {
+                      "value": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "barValueDisplay": "BAR_VALUE_DISPLAY_UNSPECIFIED",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_SIDE"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "xAxisTimeFormat": "X_AXIS_TIME_FORMAT_AUTO"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "d5b5a890-25e2-4807-88f3-9216267f6d40"
+                },
+                "title": "Info logs by Originator",
+                "description": "Worker name that fails that leads to a a new worker being created for this fleet.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == INFO |\ncountby $d.originator"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "originator"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "a207898c-6855-4cd8-a4a8-4cc1a930ba9b"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "717450bd-e005-4857-9048-28b96667ce66"
+                },
+                "title": "Logs",
+                "description": "Logs reporting errors.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $p.projectname != null |\nfilter $d.codeengine.fleetId != null && $p.fleetID != null |\nfilter $d.codeengine.project.inArray($p.projectname) |\nfilter $d.codeengine.fleetId.inArray($p.fleetID) |\nfilter $d.codeengine.componentType == 'fleet' |\nfilter $m.severity == INFO "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 176
+                      },
+                      {
+                        "field": "$d.codeengine.region",
+                        "width": 83
+                      },
+                      {
+                        "field": "$d.codeengine.project",
+                        "width": 226
+                      },
+                      {
+                        "field": "$d.codeengine.component",
+                        "width": 215
+                      },
+                      {
+                        "field": "$d.codeengine.subcomponentType",
+                        "width": 121
+                      },
+                      {
+                        "field": "$d.codeengine.subcomponent",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.originator",
+                        "width": 99
+                      },
+                      {
+                        "field": "$d.message.message",
+                        "width": 908
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Fleets reporting info logs",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "2e35d6d8-1545-4a93-88b1-1d11697e6ea4"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "d98fa4c3-257b-495b-950a-f92e9c8666f3"
+            },
+            "appearance": {
+              "height": 29
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "171894c5-0230-49fa-8222-980883225036"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Project\n\nA **project** is a grouping of Code Engine entities such as applications, jobs, functions, fleets, and builds. A project is based on a Kubernetes namespace.\n\nThe name of your project must be unique within your IBM Cloud® resource group, user account, and region.\n\nProjects are used to manage resources and provide access to its entities.\n\nA project provides the following items:\n\n* Provides a unique namespace for entity names.\n* Manages access to project resources (inbound access).\n* Manages access to backing services, registries, and repositories (outbound access).\n* Has an automatically generated certificate for Transport Layer Service (TLS).\n\nTo work with Code Engine components, you must work with the components in the context of a project. From the context of your project, you can create and work with Code Engine components, such as applications, jobs, or functions or their related entities such as access, bindings, or subscriptions.\n\n### "
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "038ae991-ff39-4977-be04-23544ecc971e"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Fleets\n\nA **fleet**, also called a serverless fleet, is a Code Engine compute component that runs one or more instances of user code in parallel to complete a large queue of compute-intensive tasks. Fleets can connect to Virtual Private Clouds to securely exchange user data when connecting to other services. Unlike batch jobs, fleets provide dynamic task queuing and single-tenant isolation, and are compatible with both vCPU and GPUs."
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4ed439e9-2178-434d-b967-7479ed345a31"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## More information\n\n* [Auditing events for Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-at_events).\n* [Managing projects ](https://cloud.ibm.com/docs/codeengine?topic=codeengine-manage-project).\n* [Writing and viewing logs for apps, jobs, and functions]().\n* [Working with applications (apps) in Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-application-workloads).\n* [Working with jobs and job runs](https://cloud.ibm.com/docs/codeengine?topic=codeengine-job-plan).\n* [Working with functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fun-work).\n* [Writing and viewing logs for apps, jobs, and functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-logging).\n* [Setting up observability for fleets]().\n* [Viewing logs and monitoring data for fleets](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fleet-observability-view).\n* [Debugging projects](https://cloud.ibm.com/docs/codeengine?topic=codeengine-troubleshoot-project)\n* [Project Quotas](https://cloud.ibm.com/docs/codeengine?topic=codeengine-limits#project_quotas)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Appendix",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "variables": [],
+  "variablesV2": [
+    {
+      "name": "projectname",
+      "displayName": "Project",
+      "displayType": "VARIABLE_DISPLAY_TYPE_V2_LABEL_VALUE",
+      "source": {
+        "query": {
+          "logsQuery": {
+            "type": {
+              "fieldValue": {
+                "observationField": {
+                  "keypath": [
+                    "codeengine",
+                    "project"
+                  ],
+                  "scope": "DATASET_SCOPE_USER_DATA"
+                }
+              }
+            }
+          },
+          "valuesOrderDirection": "ORDER_DIRECTION_ASC",
+          "refreshStrategy": "REFRESH_STRATEGY_UNSPECIFIED",
+          "valueDisplayOptions": {},
+          "allOption": {
+            "includeAll": false
+          }
+        }
+      },
+      "value": {
+        "multiString": {
+          "selectedAll": {}
+        }
+      },
+      "displayFullRow": false,
+      "id": {
+        "value": "cb278eef-1bcf-4712-90d6-af30981e1933"
+      }
+    },
+    {
+      "name": "fleetID",
+      "displayName": "Fleet ID",
+      "displayType": "VARIABLE_DISPLAY_TYPE_V2_LABEL_VALUE",
+      "source": {
+        "query": {
+          "logsQuery": {
+            "type": {
+              "fieldValue": {
+                "observationField": {
+                  "keypath": [
+                    "codeengine",
+                    "fleetId"
+                  ],
+                  "scope": "DATASET_SCOPE_USER_DATA"
+                }
+              }
+            }
+          },
+          "valuesOrderDirection": "ORDER_DIRECTION_ASC",
+          "refreshStrategy": "REFRESH_STRATEGY_UNSPECIFIED",
+          "valueDisplayOptions": {},
+          "allOption": {
+            "includeAll": false
+          }
+        }
+      },
+      "value": {
+        "multiString": {
+          "selectedAll": {}
+        }
+      },
+      "displayFullRow": false,
+      "id": {
+        "value": "865b2043-4e11-4e34-9db2-b7f4c81e7805"
+      }
+    }
+  ],
+  "filters": [
+    {
+      "source": {
+        "logs": {
+          "field": "resourceGroupId.keyword",
+          "operator": {
+            "equals": {
+              "selection": {
+                "all": {}
+              }
+            }
+          },
+          "observationField": {
+            "keypath": [
+              "resourceGroupId"
+            ],
+            "scope": "DATASET_SCOPE_USER_DATA"
+          }
+        }
+      },
+      "enabled": true,
+      "collapsed": false,
+      "displayName": "Resource Group ID",
+      "id": {
+        "value": "57aa4a18-fbca-445b-aaca-8ac80c648ea2"
+      },
+      "scope": {
+        "allWidgets": {}
+      }
+    }
+  ],
+  "relativeTimeFrame": {
+    "seconds": 86400,
+    "nanos": 0
+  },
+  "annotations": [],
+  "off": {},
+  "actions": []
+}
