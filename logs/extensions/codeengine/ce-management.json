@@ -1,0 +1,4152 @@
+{
+  "id": "V9aVwmsgk34BFtPFuEJBu",
+  "name": "Code Engine Management in IBM Cloud",
+  "description": "View and monitor CRUD requests in IBM Cloud for Code Engine.",
+  "layout": {
+    "sections": [
+      {
+        "id": {
+          "value": "d8386e7a-7847-4404-a33f-9a644cfc1751"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "df151448-392b-40ad-9a08-768afebe195c"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "5f52aae0-87dd-42b9-8242-bcf86e656869"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "# **Code Engine Management in IBM Cloud**\n\nUse this dashboard to view and monitor management requests in IBM Cloud for the IBM Cloud Code Engine (CE) service.\n\nIBM Cloud® Code Engine is a fully managed, serverless platform that runs your containerized workloads, including web apps, micro-services, event-driven functions, or batch jobs. Code Engine even builds container images for you from your source code. All these workloads can seamlessly work together because they are all hosted within the same Kubernetes infrastructure. The Code Engine experience is designed so that you can focus on writing code and not on the infrastructure that is needed to host it.\n\n\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "c020dae1-95bd-46f8-b09e-3216f5c5b29a"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Table of Contents\n\n1. ***General Overview***: Use this section to get a high level view on Code Engine activity in the account. You can monitor the IBM Cloud account IDs and instance IDs per account that send Code Engine auditing data to this Cloud logs instance.\n2. ***Projects***: Use this section to monitor Code Engine projects CRUD requests in IBM Cloud.\n3. ***Applications***: Use this section to monitor Code Engine applications CRUD requests in IBM Cloud.\n4. ***Functions***: Use this section to monitor Code Engine functions CRUD requests in IBM Cloud.\n5. ***Fleets***: Use this section to monitor Code Engine fleets CRUD requests in IBM Cloud.\n6. ***Configmaps***: Use this section to monitor Code Engine configmaps CRUD requests in IBM Cloud.\n7. ***Secrets***: Use this section to monitor Code Engine secrets CRUD requests in IBM Cloud.\n8. ***Build and Build Run***: Use this section to monitor Code Engine build and build run CRUD requests in IBM Cloud.\n9. ***Job and Job Run***: Use this section to monitor Code Engine job and job run CRUD requests in IBM Cloud.\n10. ***Subscription***: Use this section to monitor Code Engine subscription CRUD requests in IBM Cloud.\n11. **Appendix**: See more information on terminology and fields, and links to related documentation."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "About this Dashboard",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "49f706fc-3bad-4c0b-a71e-3060f631f25c"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "44877952-ed37-472b-99e3-0aff5bd92d0e"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "ea69cc9b-1bcb-4378-bb5a-95772dbdd963"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "> **Note: This dashboard is pre-configured to use data in Analyze and Alert.**\n> You can update the dashboard to use data in Priority Insights only by changing the source of data that feeds into a widget.  For more information, see [Changing the data source for all widgets defined in a dashboard](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-create_dashboards#chng_dashb_source).\n\n\n> ## Pre-requisites\n\n\\- You have a Cloud Object Storage data bucket attached to the instance\\. For more information\\, see [About buckets](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-about-bucket).\n\n\\- You have configured IBM Cloud Activity Tracker Event Routing to route global activity tracking events in the account to this IBM Cloud Log instance\\. For more information\\, see [Getting started with IBM Cloud Activity Tracker Event Routing](https://cloud.ibm.com/docs/atracker?topic=atracker-getting-started).\n\n\\- You have configured **TCO policies** to send activity tracking events with the application name **ibm-audit-events** to the **Analyze and Alert data pipeline**. For more information, see [Configuring the TCO Optimizer](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-tco-optimizer).\n\n> **Note**: If you send the activity tracking events to the Priority Insights data pipeline, you can change the source of the data to Priority Insights in the widgets.\n\n\\- You must deploy the parsing rule *Activity Tracking - Parsing CRN* that is included as a resource in the extension *<span class=\"pack-name\" data-test=\"extension-headline\">Activity Tracking for IBM Cloud</span>*. For more information, see [Deploying an extension](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-extensions-mgmt&interface=ui#extensions-mgmt-deploy-ui).\n\n> **Note**: If you already deployed the parsing rule through another extension, you can reuse the deployed parsing rule and you can skip this step.\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Start using this Dashboard",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "dde8e652-0f5e-4d2e-8365-723874ac4d3b"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "8e699a50-a746-40bd-97dc-640790f4de93"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "42470878-ff89-4007-bcb0-4184b8cccbd8"
+                },
+                "title": "Accounts",
+                "description": "Total number of IBM Cloud accounts sending Code Engine activity tracking events to this Cloud Logs instance.",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\ndistinct $d.accountID |\ncount "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-blue-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "2062f5d7-f7aa-4789-9e46-4dc1386e6536"
+                },
+                "title": "CE Total Number of Instances",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\ndistinct $d.logSourceCRN |\ncount "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "09b454e5-a6c7-4ff7-b89c-b8b59a8d9988"
+                },
+                "title": "Locations",
+                "definition": {
+                  "barChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.location != null |\ncountby $d.location \n"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "location"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "groupBy": {}
+                    },
+                    "xAxis": {
+                      "value": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "barValueDisplay": "BAR_VALUE_DISPLAY_UNSPECIFIED",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_SIDE"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "xAxisTimeFormat": "X_AXIS_TIME_FORMAT_AUTO"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "fead30a3-4947-471a-9f38-5a23a62169b8"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "abb09146-3c41-4957-b548-65d286c8ab43"
+                },
+                "title": "Instances per account",
+                "description": "Total number of Code Engine activity tracking events per account and instance ID.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nchoose $d.accountID, $d.location, $d.instanceID |\ngroupby $d.accountID, $d.location, $d.instanceID agg count() as $d['Count']"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.accountID",
+                        "width": 297
+                      },
+                      {
+                        "field": "$d.location",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.instanceID",
+                        "width": 348
+                      },
+                      {
+                        "field": "$d.Count",
+                        "width": 200
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "28c3036a-506f-4ea8-8b96-3fcef4944804"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "ed3ab96d-92a2-4a19-878d-33b86e89c963"
+                },
+                "title": "Total AT events in Priority Insights",
+                "description": " Total AT events in Priority Insights (High)",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $m.priorityclass == 'high' |\ncount\n"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "c9236e19-4d79-4529-b73a-662097f435fe"
+                },
+                "title": "AT events in Priority Insights by Location",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $m.priorityclass == 'high' |\ngroupby $d.location |\ncountby  $d.location"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "location"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "13255511-c67c-4688-bdc9-e1dee4e27ccd"
+                },
+                "title": "Total AT events in Analyze and Alert",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $m.priorityclass == 'medium' |\ncount\n"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "2bfd475f-2733-48fb-91d9-6e5360dac3c4"
+                },
+                "title": "AT events in Analyze and Alert by Location",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $m.priorityclass == 'medium' |\ngroupby $d.location |\ncountby  $d.location"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "location"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Overview",
+            "description": "Overview of the auditing events per IBM Cloud account and per Instance ID.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "e0294cd5-0494-4058-a788-69471f0ec2b8"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "d6d2fff6-9c46-43dd-915d-cfd24eb06353"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "deb06f68-3525-4cba-8ccb-d46cd2d8392c"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "a5ee18a7-434e-4128-b0e7-2930e94de155"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "b7b6719b-9e39-4091-9606-fdd86a532420"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "7c3483ac-7a91-4ab1-8efc-d28a9a61caa7"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "6c4b39f7-6325-4e32-8944-9e8b96ec51e9"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "3df09047-3e63-4b39-9af7-1604c9fc9802"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "d936091a-1296-4d42-aa24-aae0f63d64d5"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "4ec32e51-ba93-4506-a17b-3c3239119e82"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "b214d808-abe3-491a-bd35-2206d2ed66ff"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "5a935db6-06b0-40a0-8e7b-043043fdb187"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "759dc184-d34f-4fc4-8752-75d769350450"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "03e60748-1e9f-4e45-b335-f97ef19c514e"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'project' && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Projects",
+            "description": "Use this section to monitor Code Engine projects CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "711c20c8-1956-444c-a1b4-3016c6aeee6a"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "faa21bd5-ee9d-47c7-ad8f-fb5575a8a3c6"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "becf3455-f458-4b58-ae69-6aebb8102235"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "0998556b-3dd7-4d53-b9ca-72b2f35a295f"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "0e8a6414-8fff-45df-a4e0-6500a895c261"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "038892ef-565d-430a-844c-7e398f6758a7"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "8e771449-c408-4b08-92f8-1a11e14b31ed"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "a3ab11b0-8a67-41b8-8bbe-e9e968efcab4"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "9a4acf9e-2ddc-4e59-86c9-e9d6fc336017"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "07cf5848-4695-4c20-8daf-4f1c210a53eb"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "f8c9dac3-55af-45d8-9ace-64b28e0e82d7"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "4c61d70b-cdc9-4d51-84e1-c45d93ae1d3c"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "c30437ee-b994-41ad-97a8-c057b97891d8"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "e6056162-6bbd-4029-978d-3c14fb0e27a7"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'application' && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Applications",
+            "description": "Use this section to monitor Code Engine applications CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "e9292a78-2d75-4b49-b049-e3bab0471465"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "861929fa-fa31-4e18-97de-0d7f6058ae00"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "4a8736d1-66d2-435d-90fa-23edeb2b18b8"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "147bf21c-6f2f-4a12-8b57-2780d209a8b8"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "d4dc947a-4a74-42af-a46d-2c1a463d5dd6"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "15726057-0aa6-4d09-b084-981cf21adf5a"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "83e6a644-d4f5-46a7-962c-bfe80a3a237f"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "0d4b78d2-dbf4-4dca-9bfd-eef7af12ecfc"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "e5ff0068-5ca1-4471-9026-1ad1fe8119cf"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "44a772cb-e68f-4c2f-8161-cae1745cfa5d"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "49733968-505b-4257-87bf-05b4317f89dc"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "9888de1d-4719-4373-b9bc-dd90a23e8dd7"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "cdaaec87-46b8-45a4-868b-50390b064616"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "6fc280db-b628-407b-a1e1-0a031450b3b3"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Functions",
+            "description": "Use this section to monitor Code Engine functions CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "c82edeaf-6401-478d-a948-159e3f0c9b9a"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "559c8275-5d17-470d-95a6-5d359b3fdcf8"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "19bb6fb6-fec3-433d-9f9c-99c698758790"
+                },
+                "title": "Fleets",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "5d3339e4-1bf3-4aa4-99d4-91292d06d8ef"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "a7977412-e983-424f-bbf4-6453f95476d7"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'functions' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "794bb5aa-e46b-4c54-a6a8-3598864ca5fd"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "abd3be18-4ebd-48ed-b856-5023a5ba2fc6"
+                },
+                "title": "Fleet tasks",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleettask' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "5ceebf6f-c221-4736-90af-2fe6e539932b"
+                },
+                "title": "Fleet workers",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleetworker' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "a460eefa-9c3a-42e7-aa2d-bccbfe7e515a"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "039c225a-8e76-40e6-89e9-b32e473b9390"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' || $d.action ~ 'fleettask' || $d.action ~ 'fleetworker' |\nfilter $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "327fb885-b57a-4923-9b8e-11cc07438584"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' || $d.action ~ 'fleettask' || $d.action ~ 'fleetworker' |\nfilter $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "8a641212-01ee-40f5-85c4-f468cdb00c75"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "bef06e5e-a4e5-41f3-9417-494571615552"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' || $d.action ~ 'fleettask' || $d.action ~ 'fleetworker' |\nfilter$d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "23c886bc-3507-43f3-882c-5a683f5c983d"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' || $d.action ~ 'fleettask' || $d.action ~ 'fleetworker' |\nfilter$d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "bead28fe-9ac6-4485-bed4-d21f0012da84"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "0429b18d-cda3-42f6-a093-7d2c8c3891dd"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' || $d.action ~ 'fleettask' || $d.action ~ 'fleetworker' |\nfilter$d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "6d956214-4e46-4a95-8cfc-6c49b15debe2"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'fleet' || $d.action ~ 'fleettask' || $d.action ~ 'fleetworker' |\nfilter$d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Fleets",
+            "description": "Use this section to monitor Code Engine fleets CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "6b1dc9dd-85e2-436c-b3a6-ec32b0367251"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "bf341607-ccc1-4c19-b4f8-04093a9f8a03"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "f91da610-9499-481c-b22a-73f22d5edc0a"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "b28e2359-fb98-4e14-b253-0771cbde9058"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "fc897620-f654-4f95-a6fb-5aad455d0cc1"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "b9d409c0-0eb8-4f76-b62f-c6851b8410f0"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "774105d5-871e-4f1a-8395-129fb0ce2f4c"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "8d3df697-f759-466c-b3fe-761ed746abcc"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "4956ce8f-8ef8-4b63-99ae-6b789fcd0e5b"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "dcb12c0a-61a4-4d49-a8d9-5260bb67b8e7"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "b8eb0b22-067a-45e8-886f-8e3ba47f7fc8"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "437889cb-0db1-4748-8e47-8d3d7a4be784"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "b25442a1-7c48-4697-a10d-e0d6da37cf57"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "ee2bf8e2-63b4-4ab3-844e-ec9110e84d21"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'configmap' && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Configmaps",
+            "description": "Use this section to monitor Code Engine configmaps CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "3af3d8c1-8947-411b-ad91-19748ee6034a"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "208e3822-5a4a-47dd-a7d6-1383de43725e"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "5369a873-8456-4585-857b-e4238bbdd499"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "02b9d57d-6ee5-4585-a514-3b5423d7c685"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "97a89953-5ec8-4dce-a95d-55c63c1f8127"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "70459844-e5e8-4008-a9fd-0a1117a9c657"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "5b6145b4-2513-4b0a-8092-60dca29c7c93"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "af0bca00-1cc5-4bce-a9ae-1847c468d446"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "9d30e03d-bd23-4267-b8a7-b42e7acb46c8"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "1302b75e-c99b-4b34-9dc9-09a0fc81c7e8"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "d41266b0-76dd-45f0-b115-8d5bf5c90719"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "be78718c-af3a-4bce-bed1-4775e4d7ee6b"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "e59c6b09-182f-46ca-9c6a-db3cf7839b3a"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "3867ceac-ada1-4b46-803f-e9ef367a584d"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'secret' && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Secrets",
+            "description": "Use this section to monitor Code Engine secrets CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "ed8c1c8d-290d-4649-a091-34ca412ca56e"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "8e409700-bac3-4988-96de-a3ef4598f9a0"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "f974afc9-8861-4fdb-a9e2-6761efc810ce"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'build' || $d.action ~ 'buildrun' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "80fdd67c-a10f-4a52-897b-ef0180798081"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'build' || $d.action ~ 'buildrun' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "65bcfc38-b8b5-4fa3-992e-f5780f33ab44"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'build' || $d.action ~ 'buildrun' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "4fdab69f-692e-4f6f-986a-1ed0517935d4"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "089b9de9-1d01-4196-a712-179a2c441872"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'build' || $d.action ~ 'buildrun') && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "d01fcea5-72f8-43f8-8e04-644aee659d97"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'build' || $d.action ~ 'buildrun')  && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "0e30a49b-123f-458d-9abe-a3145181cd47"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "0c0f5566-66bc-4d8e-8a94-ef060c34f5fc"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'build' || $d.action ~ 'buildrun') && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "794cd6de-1f37-49a7-a162-04bf93bf25e3"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'build' || $d.action ~ 'buildrun')  && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "dd9d720d-872b-4b1e-8761-497ac8cf4ed6"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "ea4e1ac6-f690-4c6f-a0e9-0ea6d5e8c54c"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'build' || $d.action ~ 'buildrun') && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "1008fd71-f7d7-411b-bcea-0a34294b7247"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'build' || $d.action ~ 'buildrun') && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Build and Build Runs",
+            "description": "Use this section to monitor Code Engine build and build run CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "26335933-a347-47ee-8d75-0a597f446084"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "0aaa0bbd-2a15-4aa8-a17b-4ea065d56090"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "f74524d6-0a39-4899-9522-257c70470f2a"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'job' || $d.action ~ 'jobrun' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4f55a5ab-8ead-4850-ae1f-abcf94b39708"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'job' || $d.action ~ 'jobrun' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "856138bd-5dc6-4af0-8c73-41cf3dcb2a65"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'job' || $d.action ~ 'jobrun' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' )"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "5c5dcbcd-7d84-4394-8faa-6a2337b56a29"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "fb726e89-b9df-4531-8ab9-abdc15c2fbf3"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'job' || $d.action ~ 'jobrun') && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "7e6468e2-6c8f-4f78-8523-db61b6805b26"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'job' || $d.action ~ 'jobrun')  && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d",
+                        "width": 988
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "0a5df09e-ea50-423f-8948-f14d370bea2a"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "b192b73f-f6f6-48b8-a535-3015605ce5bc"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ( $d.action ~ 'job' || $d.action ~ 'jobrun' ) && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "1a930f5b-9a0e-4afd-ac46-e0a469b2e2de"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'job' || $d.action ~ 'jobrun') && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d",
+                        "width": 988
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "eb6f6752-68c6-4af7-802e-9d8f5e3ccdf8"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "556e2c15-21df-45bb-9bc0-c709941ca99f"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'job' || $d.action ~ 'jobrun') && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "646027cb-efe1-4f44-a5e8-3b18a7415da5"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter ($d.action ~ 'job' || $d.action ~ 'jobrun') && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d",
+                        "width": 988
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Job and Job Runs",
+            "description": "Use this section to monitor Code Engine job and job run CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "e3fc81fd-444b-4bf5-87ff-a0e84df34edd"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "db5dfaf7-6476-416a-8a21-d22fed4e1dfe"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "e4c22a92-ab6c-493c-8597-1e138d2bc4ca"
+                },
+                "title": "DataPrime",
+                "definition": {
+                  "horizontalBarChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' |\ngroupby $d.action agg count() as $d['Count']"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "maxBarsPerChart": 24,
+                    "stackDefinition": {
+                      "maxSlicesPerBar": 7
+                    },
+                    "scaleType": "SCALE_TYPE_LINEAR",
+                    "colorsBy": {
+                      "aggregation": {}
+                    },
+                    "unit": "UNIT_UNSPECIFIED",
+                    "displayOnBar": true,
+                    "yAxisViewBy": {
+                      "category": {}
+                    },
+                    "sortBy": "SORT_BY_TYPE_VALUE",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4d66ca91-972e-4477-9835-cc60d2e36efd"
+                },
+                "title": "Unauthorized Requests",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "3c3bc5e7-c856-4df9-8ddc-4c1bda3cfdbe"
+                },
+                "title": "Unauthorized Requests Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' |\nfilter ($d.reason.reasonCode ~ '403' || $d.reason.reasonCode ~ '401' ) "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "313773fc-64b5-4889-802c-ca321752ff08"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "0d39858c-473c-4efa-9271-602d7d713be3"
+                },
+                "title": "CREATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' && $d.action ~ 'create' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "54418a48-3889-4bdf-9595-33ec3e54ec6f"
+                },
+                "title": "Logs",
+                "description": "Logs for action create.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' && $d.action ~ 'create' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "d22bee42-4a6c-4c37-91a8-1595d7d41a2b"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "1232294b-2be1-4ef4-9c64-e77faac57847"
+                },
+                "title": "UPDATE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' && $d.action ~ 'update' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "a79da140-16d6-49f8-b452-d0929861c804"
+                },
+                "title": "Logs",
+                "description": "Logs for action update.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' && $d.action ~ 'update' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "da58c369-04f7-4a51-94be-ebdcf37d53bb"
+            },
+            "appearance": {
+              "height": 9
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "509c84eb-b4bf-4050-9a83-573c7288ba7b"
+                },
+                "title": "DELETE",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' && $d.action ~ 'delete' |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true,
+                    "decimalPrecision": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "e8a7ee6f-c973-4c0b-8fb3-25963a3eb0d9"
+                },
+                "title": "Logs",
+                "description": "Logs for action delete.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.accountID != null && $d.instanceID != null && $d.location != null |\nfilter $l.applicationname == 'ibm-audit-event' && $d.serviceName != null && $d.serviceName == 'codeengine' |\nfilter $d.action ~ 'subscription' && $d.action ~ 'delete' "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.eventTime"
+                      },
+                      {
+                        "field": "$d"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Subscriptions",
+            "description": "Use this section to monitor Code Engine subscription CRUD requests in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "d9ac712c-4bcb-40e0-93cf-acb15aeac91b"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "5c482881-2b28-47ea-aa4b-d1b87085c0bf"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "f8add030-2118-4037-84b2-1b62051be01d"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Project\n\n\nA **project** is a grouping of Code Engine entities such as applications, jobs, functions, fleets, and builds. A project is based on a Kubernetes namespace.\n\nThe name of your project must be unique within your IBM Cloud® resource group, user account, and region.\n\nProjects are used to manage resources and provide access to its entities.\n\nA project provides the following items:\n\n* Provides a unique namespace for entity names.\n* Manages access to project resources (inbound access).\n* Manages access to backing services, registries, and repositories (outbound access).\n* Has an automatically generated certificate for Transport Layer Service (TLS).\n\nTo work with Code Engine components, you must work with the components in the context of a project. From the context of your project, you can create and work with Code Engine components, such as applications, jobs, or functions or their related entities such as access, bindings, or subscriptions.\n\n\n### Applications\n\n\nAn **application**, or app, runs your code to serve HTTP requests. Applications handle HTTP requests.\n\nIn addition to traditional HTTP requests, IBM Cloud® Code Engine also supports applications that use WebSockets as their communications protocol. \n\nThe number of running instances of an app are automatically scaled up or down (to zero) based on incoming requests and your configuration settings. \n\nAn app contains one or more revisions. A revision represents an immutable version of the configuration properties of the app. Each update of an app configuration property creates a new revision of the app.\n\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "8bfb3ae4-d768-4568-8361-d8b1cd0bdca7"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Jobs\n\nA **job** runs one or more instances of your executable code in parallel.\n\n> Jobs are designed to run one time and exit.\n\nWhen you create a job, you can specify workload configuration information that is used each time that the job is run.\n\n### Functions\n\nA **function** is a stateless code snippet that performs tasks as it is invoked by HTTP requests. With IBM Code Engine functions, you can run your business logic in a scalable and serverless way. IBM Code Engine functions provide an optimized runtime environment to support low latency and rapid scale-out scenarios. Your function code can be written in a managed runtime that includes specific Node.js or Python versions.\n\n### Fleets\n\nA **fleet**, also called a serverless fleet, is a Code Engine compute component that runs one or more instances of user code in parallel to complete a large queue of compute-intensive tasks. Fleets can connect to Virtual Private Clouds to securely exchange user data when connecting to other services. Unlike batch jobs, fleets provide dynamic task queuing and single-tenant isolation, and are compatible with both vCPU and GPUs.\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "7296d3ce-47aa-41c5-b3d7-df5e5774b906"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## More information\n\n* [Auditing events for Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-at_events).\n* [Managing projects ](https://cloud.ibm.com/docs/codeengine?topic=codeengine-manage-project).\n* [Writing and viewing logs for apps, jobs, and functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-logging).\n* [Working with applications (apps) in Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-application-workloads).\n* [Working with jobs and job runs](https://cloud.ibm.com/docs/codeengine?topic=codeengine-job-plan).\n* [Working with functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fun-work).\n* [Writing and viewing logs for apps, jobs, and functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-logging).\n* [Setting up observability for fleets]().\n* [Viewing logs and monitoring data for fleets](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fleet-observability-view).\n* [Debugging projects](https://cloud.ibm.com/docs/codeengine?topic=codeengine-troubleshoot-project)\n* [Project Quotas](https://cloud.ibm.com/docs/codeengine?topic=codeengine-limits#project_quotas)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Appendix",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "variables": [],
+  "variablesV2": [],
+  "filters": [],
+  "relativeTimeFrame": {
+    "seconds": 86400,
+    "nanos": 0
+  },
+  "annotations": [],
+  "off": {},
+  "actions": []
+}

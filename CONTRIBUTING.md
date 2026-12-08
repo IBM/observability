@@ -1,84 +1,60 @@
-## Contributing In General
-Our project welcomes external contributions. If you have an itch, please feel
-free to scratch it.
+# Contributing Guidelines
 
-To contribute code or documentation, please submit a **FIXME** [pull request](https://github.com/ibm/repo-template/pulls).
+We are glad you want to contribute to the project!
+This document contains general guidelines for submitting contributions.
 
-A good way to familiarize yourself with the codebase and contribution process is
-to look for and tackle low-hanging fruit in the **FIXME** [issue tracker](https://github.com/ibm/repo-template/issues).
-Before embarking on a more ambitious contribution, please quickly [get in touch](#communication) with us.
+## Contributing prerequisites (CLA/DCO)
 
-**Note: We appreciate your effort, and want to avoid a situation where a contribution
-requires extensive rework (by you or by us), sits in backlog for a long time, or
-cannot be accepted at all!**
+The project does not yet define a Contributor License Agreement or
+[Developer Certificate of Origin (DCO)](https://wiki.linuxfoundation.org/dco).
+By submitting pull requests submitters acknowledge they grant the
+[Apache License v2](./LICENSE) to the code and that they are eligible to grant this license for all commits submitted in their pull requests.
 
-### Proposing new features
+## Getting Started
 
-If you would like to implement a new feature, please **FIXME** [raise an issue](https://github.com/ibm/repo-template/issues)
-before sending a pull request so the feature can be discussed. This is to avoid
-you wasting your valuable time working on a feature that the project developers
-are not interested in accepting into the code base.
+All contributors must abide by our [Code of Conduct](/CODE_OF_CONDUCT.md).
 
-### Fixing bugs
+This repository contains tutorials, code samples and other artifacts related to IBM Cloud Observability services
 
-If you would like to fix a bug, please **FIXME** [raise an issue](https://github.com/ibm/repo-template/issues) before sending a
-pull request so it can be tracked.
 
-### Merge approval
+## Writing Pull Requests
 
-The project maintainers use LGTM (Looks Good To Me) in comments on the code
-review to indicate acceptance. A change requires LGTMs from two of the
-maintainers of each component affected.
+Contributions can be submitted by creating a pull request on Github.
+We recommend you do the following to ensure the maintainers can collaborate on your contribution:
 
-For a list of the maintainers, see the [MAINTAINERS.md](MAINTAINERS.md) page.
+- Fork the project into your personal Github account
+- Create a new feature branch for your contribution
+- Make your changes
+- Open a PR with a clear description
 
-## Legal
-
-Each source file must include a license header for the Apache
-Software License 2.0. Using the SPDX format is the simplest approach.
-e.g.
+Contributors must include a Signed-off-by line in their commit message, to avoid
+having PRs blocked. Always include an email address that matches the
+commit author. For example:
 
 ```
-/*
-Copyright <holder> All Rights Reserved.
+feat: this is my commit message
 
-SPDX-License-Identifier: Apache-2.0
-*/
+Signed-off-by: Author Name <authoremail@example.com>
 ```
 
-We have tried to make it as easy as possible to make contributions. This
-applies to how we handle the legal aspects of contribution. We use the
-same approach - the [Developer's Certificate of Origin 1.1 (DCO)](https://github.com/hyperledger/fabric/blob/master/docs/source/DCO1.1.txt) - that the Linux® Kernel [community](https://elinux.org/Developer_Certificate_Of_Origin)
-uses to manage code contributions.
-
-We simply ask that when submitting a patch for review, the developer
-must include a sign-off statement in the commit message.
-
-Here is an example Signed-off-by line, which indicates that the
-submitter accepts the DCO:
+You can also do this automatically with `git`, by using the -s flag:
 
 ```
-Signed-off-by: John Doe <john.doe@example.com>
+$ git commit -s -m 'This is my commit message'
 ```
 
-You can include this automatically when you commit a change to your
-local git repository using the following command:
+## Code review process
 
-```
-git commit -s
-```
+Once your pull request is submitted, a Project maintainer should be assigned to review your changes.
 
-## Communication
-**FIXME** Please feel free to connect with us on our [Slack channel](link).
+The code review should cover:
 
-## Setup
-**FIXME** Please add any special setup instructions for your project to help the developer
-become productive quickly.
+- Ensure all related tests are passing.
+- Ensure the code style is compliant with the [coding conventions](https://github.com/kubernetes/community/blob/master/contributors/guide/coding-conventions.md)
+- Ensure the code is properly documented, e.g. enough comments where needed.
+- Ensure the code is adding the necessary test cases if needed.
 
-## Testing
-**FIXME** Please provide information that helps the developer test any changes they make
-before submitting.
+Contributors are expected to respond to feedback from reviewers in a constructive manner.
+Reviewers are expected to respond to new submissions in a timely fashion, with clear language if changes are requested.
 
-## Coding style guidelines
-**FIXME** Optional, but recommended: please share any specific style guidelines you might
-have for your project.
+Once the pull request is approved, it will get merged.

@@ -1,0 +1,523 @@
+{
+  "id": "6gQSy8CU28JbYP4bZEeVa",
+  "name": "CE Overview",
+  "description": "Use this dashboard to view and monitor Code Engine, a serverless platform, in IBM Cloud.",
+  "layout": {
+    "sections": [
+      {
+        "id": {
+          "value": "94c69dca-21a1-4322-8bd9-8ad783b23e57"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "0173f5e8-36ff-42ce-8aa3-a4376083e285"
+            },
+            "appearance": {
+              "height": 20
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "cc3c95b9-d4da-4241-aeae-396e3b1e0536"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## **Code Engine Projects Overview**\n\nUse this dashboard to view and monitor Code Engine, a serverless platform, in IBM Cloud. \n\nIBM Cloud® Code Engine is a fully managed, serverless platform that runs your containerized workloads, including web apps, micro-services, event-driven functions, or batch jobs. Code Engine even builds container images for you from your source code. All these workloads can seamlessly work together because they are all hosted within the same Kubernetes infrastructure. The Code Engine experience is designed so that you can focus on writing code and not on the infrastructure that is needed to host it.\n\n\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "7e972418-d14d-4994-b540-d1e575c42297"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Table of Contents\n\n1. ***Project Overview***: Use this section to get a high level view on Code Engine projects in the account, including information on components such as fleets, applications, functions, jobs, fleets, and builds.\n2. **Appendix**: See more information on terminology and fields, and links to related documentation."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Introduction",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "1bbc683a-05b0-4977-8b56-c5d9672f7eae"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "c6b3e42f-ef2c-4fc5-9969-41b5ee483a41"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "61de55d0-9ead-4ca6-88de-461b8219f068"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Pre-requisites\n\n- You must have a Cloud Object Storage data bucket attached to the instance. For more information, see [About buckets](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-about-bucket).\n\n- You must have configured IBM Cloud Logs Routing to route platform logs in the account to this IBM Cloud Log instance. For more information, see [Getting started with IBM Cloud Logs Routing](https://cloud.ibm.com/docs/logs-router?topic=logs-router-getting-started-v3).\n\n- You must have configured **TCO policies** to send platform logs to the **Analyze and Alert data pipeline** or the **Priority Insights data pipeline**. For more information, see [Configuring the TCO Optimizer](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-tco-optimizer).\n\n> **Note: This dashboard is pre-configured to use data in Analyze and Alert.**\n> You can update the dashboard to use data in Priority Insights only by changing the source of data that feeds into a widget.  For more information, see [Changing the data source for all widgets defined in a dashboard](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-create_dashboards#chng_dashb_source).\n\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Start using this Dashboard",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "b9e8fd27-205f-4c53-a1a4-0a0e4852bbba"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "99fd1b8a-cf53-4c18-bf71-0be37a31d0d0"
+            },
+            "appearance": {
+              "height": 16
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "c4f9ed3f-49a5-49d3-a797-85a5787df29f"
+                },
+                "title": "Number of Logs",
+                "description": "Number of Code Engine log records",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null |\ncount"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "92035822-14df-4d40-917b-878bf094a63d"
+                },
+                "title": "Logs by Region",
+                "description": "Distribution of logs by IBM Cloud region.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null |\ncountby $d.codeengine.region "
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "codeengine.region"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": false,
+                      "showPercentage": false
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "10f1f709-553d-4170-bafc-5140312fe967"
+                },
+                "title": "Logs by Code Engine project",
+                "description": "Distribution of logs by Code Engine project.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null |\ncountby $d.codeengine.region, $d.codeengine.project"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "codeengine.region",
+                          "codeengine.project"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": false,
+                      "showPercentage": false
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "e0054b23-4525-4275-8b00-95d55f0763df"
+                },
+                "title": "Projects by Region",
+                "description": "List of Code Engine projects by region in the IBM Cloud account.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null |\ngroupby $d.codeengine.region as $d['Region'], $d.codeengine.project |\norderby Region  asc"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.Region",
+                        "width": 104
+                      },
+                      {
+                        "field": "$d.codeengine.project",
+                        "width": 200
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "ade5a135-a6f0-401d-a210-f789d67a4e1d"
+            },
+            "appearance": {
+              "height": 17
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "a6ccd7e9-99bd-4d64-9267-2dd8fd11e551"
+                },
+                "title": "Logs by component type",
+                "description": "Distribution of logs by Code Engine component type.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null |\ncountby $d.codeengine.componentType "
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "codeengine.componentType"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": false,
+                      "showPercentage": false
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "eaf25c29-8e11-48ad-a4a5-cade6e04bdc7"
+                },
+                "title": "Logs per Code Engine project and per component type",
+                "description": "Number of log records grouped by IBM Cloud region, Code Engine project, and component type.",
+                "definition": {
+                  "lineChart": {
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "tooltip": {
+                      "showLabels": false,
+                      "type": "TOOLTIP_TYPE_ALL"
+                    },
+                    "queryDefinitions": [
+                      {
+                        "id": "7fe0a800-8436-494d-95b1-56a242dbc659",
+                        "query": {
+                          "dataprime": {
+                            "dataprimeQuery": {
+                              "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\ngroupby  $d.codeengine.region as $d['Region'], $d.codeengine.project as $d['Projects'], $d.codeengine.projectGuid as $d['Project GUID'],  $d.codeengine.componentType as $d['Component Type'], $d.codeengine.subcomponentType as $d['Subcomponent Type'], $m.timestamp / 1h count()"
+                            },
+                            "filters": []
+                          }
+                        },
+                        "seriesCountLimit": 20,
+                        "unit": "UNIT_UNSPECIFIED",
+                        "scaleType": "SCALE_TYPE_LINEAR",
+                        "name": "Query",
+                        "isVisible": true,
+                        "colorScheme": "classic",
+                        "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                        "decimal": 2,
+                        "hashColors": true,
+                        "decimalPrecision": false
+                      }
+                    ],
+                    "stackedLine": "STACKED_LINE_UNSPECIFIED",
+                    "connectNulls": false,
+                    "xAxisTimeFormat": "X_AXIS_TIME_FORMAT_AUTO"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "36a6ee7c-a0b0-4ac9-8fe6-4e4bb5d1e30c"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "ad77559a-15b1-471a-8309-037046afc35b"
+                },
+                "title": "Region - Code Engine project - component type",
+                "description": "Visualization of the component types deployed in the respective Code Engine projects",
+                "definition": {
+                  "hexagon": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType != null |\ncountby $d.codeengine.region, $d.codeengine.project, $d.codeengine.componentType asc "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      },
+                      {
+                        "from": 33,
+                        "color": "var(--c-visualization-yellow-05)"
+                      },
+                      {
+                        "from": 66,
+                        "color": "var(--c-visualization-red-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "decimalPrecision": false
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Project Overview",
+            "description": "Use this section to get a high level view on Code Engine projects in the account, including information on components such as fleets, applications, functions, jobs and builds.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "2e35d6d8-1545-4a93-88b1-1d11697e6ea4"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "d98fa4c3-257b-495b-950a-f92e9c8666f3"
+            },
+            "appearance": {
+              "height": 46
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "171894c5-0230-49fa-8222-980883225036"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Project\n\n\nA **project** is a grouping of Code Engine entities such as applications, jobs, functions, fleets, and builds. A project is based on a Kubernetes namespace.\n\nThe name of your project must be unique within your IBM Cloud® resource group, user account, and region.\n\nProjects are used to manage resources and provide access to its entities.\n\nA project provides the following items:\n\n* Provides a unique namespace for entity names.\n* Manages access to project resources (inbound access).\n* Manages access to backing services, registries, and repositories (outbound access).\n* Has an automatically generated certificate for Transport Layer Service (TLS).\n\nTo work with Code Engine components, you must work with the components in the context of a project. From the context of your project, you can create and work with Code Engine components, such as applications, jobs, or functions or their related entities such as access, bindings, or subscriptions.\n\n\n### Applications\n\n\nAn **application**, or app, runs your code to serve HTTP requests. Applications handle HTTP requests.\n\nIn addition to traditional HTTP requests, IBM Cloud® Code Engine also supports applications that use WebSockets as their communications protocol. \n\nThe number of running instances of an app are automatically scaled up or down (to zero) based on incoming requests and your configuration settings. \n\nAn app contains one or more revisions. A revision represents an immutable version of the configuration properties of the app. Each update of an app configuration property creates a new revision of the app.\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "038ae991-ff39-4977-be04-23544ecc971e"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Jobs\n\nA **job** runs one or more instances of your executable code in parallel.\n\n> Jobs are designed to run one time and exit.\n\nWhen you create a job, you can specify workload configuration information that is used each time that the job is run.\n\n### Functions\n\nA **function** is a stateless code snippet that performs tasks as it is invoked by HTTP requests. With IBM Code Engine functions, you can run your business logic in a scalable and serverless way. IBM Code Engine functions provide an optimized runtime environment to support low latency and rapid scale-out scenarios. Your function code can be written in a managed runtime that includes specific Node.js or Python versions.\n\n### Fleets\n\nA **fleet**, also called a serverless fleet, is a Code Engine compute component that runs one or more instances of user code in parallel to complete a large queue of compute-intensive tasks. Fleets can connect to Virtual Private Clouds to securely exchange user data when connecting to other services. Unlike batch jobs, fleets provide dynamic task queuing and single-tenant isolation, and are compatible with both vCPU and GPUs.\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4ed439e9-2178-434d-b967-7479ed345a31"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## More information\n\n* [Auditing events for Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-at_events).\n* [Managing projects ](https://cloud.ibm.com/docs/codeengine?topic=codeengine-manage-project).\n* [Writing and viewing logs for apps, jobs, and functions]().\n* [Working with applications (apps) in Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-application-workloads).\n* [Working with jobs and job runs](https://cloud.ibm.com/docs/codeengine?topic=codeengine-job-plan).\n* [Working with functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fun-work).\n* [Writing and viewing logs for apps, jobs, and functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-logging).\n* [Setting up observability for fleets]().\n* [Viewing logs and monitoring data for fleets](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fleet-observability-view).\n* [Debugging projects](https://cloud.ibm.com/docs/codeengine?topic=codeengine-troubleshoot-project)\n* [Project Quotas](https://cloud.ibm.com/docs/codeengine?topic=codeengine-limits#project_quotas)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Appendix",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "variables": [],
+  "variablesV2": [],
+  "filters": [],
+  "relativeTimeFrame": {
+    "seconds": 21600,
+    "nanos": 0
+  },
+  "annotations": [],
+  "off": {},
+  "actions": []
+}
