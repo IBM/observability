@@ -14,6 +14,7 @@ The repo includes assets for the IBM Cloud Logs service
 ## Additional Resources
 
 - [IBM Cloud Logs](https://cloud.ibm.com/docs/cloud-logs)
+- [IBM Cloud Logs documentation](https://cloud.ibm.com/docs/cloud-logs)
 
 You may also open [issues](https://github.com/IBM/Observability/issues) and
 [PRs](https://github.com/IBM/Observability/pulls) in the repository too.
