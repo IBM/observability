@@ -1,0 +1,825 @@
+{
+  "id": "2b6PDfVCMDmXCnFZLWwtK",
+  "name": "CE Functions",
+  "description": "Use this dashboard to view and monitor Code Engine functions, a serverless platform, in IBM Cloud. (Advanced view)",
+  "layout": {
+    "sections": [
+      {
+        "id": {
+          "value": "94c69dca-21a1-4322-8bd9-8ad783b23e57"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "0173f5e8-36ff-42ce-8aa3-a4376083e285"
+            },
+            "appearance": {
+              "height": 20
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "cc3c95b9-d4da-4241-aeae-396e3b1e0536"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## **Code Engine Functions Overview**\n\nUse this dashboard to view and monitor Code Engine functions, a serverless platform, in IBM Cloud. \n\nIBM Cloud® Code Engine is a fully managed, serverless platform that runs your containerized workloads, including web apps, micro-services, event-driven functions, or batch jobs. Code Engine even builds container images for you from your source code. All these workloads can seamlessly work together because they are all hosted within the same Kubernetes infrastructure. The Code Engine experience is designed so that you can focus on writing code and not on the infrastructure that is needed to host it.\n\nA **function** is a stateless code snippet that performs tasks as it is invoked by HTTP requests. With IBM Code Engine functions, you can run your business logic in a scalable and serverless way. IBM Code Engine functions provide an optimized runtime environment to support low latency and rapid scale-out scenarios. Your function code can be written in a managed runtime that includes specific Node.js or Python versions.\n\n\n\n\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "7e972418-d14d-4994-b540-d1e575c42297"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Table of Contents\n\n1. ***Functions Overview***: Use this section to monitor functions in the account.\n2. ***Logs by Level***: Use this section to monitor project logs by severity in IBM Cloud.\n4. **Appendix**: See more information on terminology and fields, and links to related documentation."
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Introduction",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "1bbc683a-05b0-4977-8b56-c5d9672f7eae"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "c6b3e42f-ef2c-4fc5-9969-41b5ee483a41"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "61de55d0-9ead-4ca6-88de-461b8219f068"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Pre-requisites\n\n- You must have a Cloud Object Storage data bucket attached to the instance. For more information, see [About buckets](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-about-bucket).\n\n- You must have configured IBM Cloud Logs Routing to route platform logs in the account to this IBM Cloud Log instance. For more information, see [Getting started with IBM Cloud Logs Routing](https://cloud.ibm.com/docs/logs-router?topic=logs-router-getting-started-v3).\n\n- You must have configured **TCO policies** to send platform logs to the **Analyze and Alert data pipeline** or the **Priority Insights data pipeline**. For more information, see [Configuring the TCO Optimizer](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-tco-optimizer).\n\n> **Note: This dashboard is pre-configured to use data in Analyze and Alert.**\n> You can update the dashboard to use data in Priority Insights only by changing the source of data that feeds into a widget.  For more information, see [Changing the data source for all widgets defined in a dashboard](https://cloud.ibm.com/docs/cloud-logs?topic=cloud-logs-create_dashboards#chng_dashb_source).\n\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Start using this Dashboard",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "f0f3397a-67ca-4473-8001-869f65b90342"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "d1467e42-181b-4a85-8bf5-eb68ddea0927"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "3bc72b8e-2041-44ef-915f-39693225d842"
+                },
+                "title": "Projects running functions",
+                "description": "Number of projects running apps.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ndistinct $d.codeengine.region as Region, $d.codeengine.project as Project "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$d.Region",
+                        "width": 97
+                      },
+                      {
+                        "field": "$d.Project",
+                        "width": 383
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "97c329ab-13af-4cca-804c-fd8d9b0f176f"
+                },
+                "title": "Function logs per Code Engine project",
+                "description": "Number of log records that are related to functions grouped by Code Engine project.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ncountby $d.codeengine.project as Projects"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "Projects"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "5017d915-3003-4ea4-9f4b-57bbe57be533"
+                },
+                "title": "Function logs by Level",
+                "description": "Number of log records grouped by Level.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ncountby $m.severity"
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "severity"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": true,
+                      "showPercentage": true
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "92035822-14df-4d40-917b-878bf094a63d"
+                },
+                "title": "Functions Logs by Region",
+                "description": "Distribution of logs by IBM Cloud region.",
+                "definition": {
+                  "pieChart": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ncountby $d.codeengine.region "
+                        },
+                        "filters": [],
+                        "groupNames": [
+                          "codeengine.region"
+                        ]
+                      }
+                    },
+                    "maxSlicesPerChart": 8,
+                    "minSlicePercentage": 1,
+                    "stackDefinition": {
+                      "maxSlicesPerStack": 4
+                    },
+                    "labelDefinition": {
+                      "labelSource": "LABEL_SOURCE_INNER",
+                      "isVisible": true,
+                      "showName": true,
+                      "showValue": false,
+                      "showPercentage": false
+                    },
+                    "showLegend": true,
+                    "unit": "UNIT_UNSPECIFIED",
+                    "colorScheme": "classic",
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "decimal": 2,
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "hashColors": false,
+                    "decimalPrecision": false,
+                    "showTotal": false
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "29b41337-bd43-4900-944e-994111467961"
+            },
+            "appearance": {
+              "height": 19
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "9a1530f6-0ea1-46bf-9522-3fb55a58ce9d"
+                },
+                "title": "Function logs per Code Engine project",
+                "description": "Number of log records grouped by IBM Cloud region, Code Engine project, and component.",
+                "definition": {
+                  "lineChart": {
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "tooltip": {
+                      "showLabels": false,
+                      "type": "TOOLTIP_TYPE_ALL"
+                    },
+                    "queryDefinitions": [
+                      {
+                        "id": "9598a0ac-78d5-4467-915b-53d121ee17e5",
+                        "query": {
+                          "dataprime": {
+                            "dataprimeQuery": {
+                              "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ngroupby  $d.codeengine.region as $d['Region'], $d.codeengine.project as $d['Project'], $d.codeengine.projectGuid as $d['Project GUID'], $d.codeengine.component as $d['Function'], $m.timestamp / 1h count()"
+                            },
+                            "filters": []
+                          }
+                        },
+                        "seriesCountLimit": 20,
+                        "unit": "UNIT_UNSPECIFIED",
+                        "scaleType": "SCALE_TYPE_LINEAR",
+                        "name": "Query",
+                        "isVisible": true,
+                        "colorScheme": "classic",
+                        "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                        "decimal": 2,
+                        "hashColors": true,
+                        "decimalPrecision": false
+                      }
+                    ],
+                    "stackedLine": "STACKED_LINE_UNSPECIFIED",
+                    "connectNulls": false,
+                    "xAxisTimeFormat": "X_AXIS_TIME_FORMAT_AUTO"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4ff243fc-7c3e-4b84-b0a0-c29c9e736b58"
+                },
+                "title": "Logs",
+                "description": "Number of projects that are configured in the IBM Cloud account.",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function'|\nchoose $d.codeengine.region as $d['Region'], $d.codeengine.project as $d['Project'], $d.codeengine.component as $d['Component'], $d.message.message as $d['Message'] "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.Region",
+                        "width": 105
+                      },
+                      {
+                        "field": "$d.Project",
+                        "width": 164
+                      },
+                      {
+                        "field": "$d.Component",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 1388
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Functions Overview",
+            "description": "Use this section to get a high level view on Code Engine functions running in the account.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "56acefc4-c4dd-4b1a-8601-1c50b1bfdd66"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "75928fb0-3e66-43c1-b426-508f5a1d377c"
+            },
+            "appearance": {
+              "height": 16
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "30150e39-ce79-4bcc-9067-103b0e588030"
+                },
+                "title": "Info",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\nfilter $m.severity == INFO |\ncount\n"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 0,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "bb9b1022-6d9b-464d-8a69-16a637502bd8"
+                },
+                "title": "INFO Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ncreate Message from $d.message.message |\ncreate Component from $d.codeengine.component |\ncreate Subcomponent from $d.codeengine.subcomponent |\nfilter $m.severity == INFO "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 169
+                      },
+                      {
+                        "field": "$d.Component",
+                        "width": 154
+                      },
+                      {
+                        "field": "$d.Subcomponent",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 633
+                      },
+                      {
+                        "field": "$d",
+                        "width": 600
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "9eda3dd8-36f8-4d73-bd94-5fb667c6a99c"
+            },
+            "appearance": {
+              "height": 12
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "a23ff694-13bd-4334-90a0-7e82dafd956b"
+                },
+                "title": "Errors",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\nfilter $m.severity == ERROR |\ncount\n"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-green-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 0,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "c1f0dc6f-4e6b-48d1-a1d8-2933c7593437"
+                },
+                "title": "Error Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ncreate Message from $d.message.message |\ncreate Message from $d.message.message |\ncreate Component from $d.codeengine.component |\ncreate Subcomponent from $d.codeengine.subcomponent |\nfilter $m.severity == ERROR "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 148
+                      },
+                      {
+                        "field": "$d.Component",
+                        "width": 148
+                      },
+                      {
+                        "field": "$d.Subcomponent",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 454
+                      },
+                      {
+                        "field": "$d",
+                        "width": 600
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "id": {
+              "value": "4cdcd983-3944-4208-a7fe-67a02301a202"
+            },
+            "appearance": {
+              "height": 13
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "bffa1af5-9754-4b68-8cf0-a45f424e51e7"
+                },
+                "title": "Critical",
+                "definition": {
+                  "gauge": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\nfilter $m.severity == CRITICAL |\ncount\n"
+                        },
+                        "filters": []
+                      }
+                    },
+                    "min": 0,
+                    "max": 100,
+                    "showInnerArc": false,
+                    "showOuterArc": true,
+                    "unit": "UNIT_NUMBER",
+                    "thresholds": [
+                      {
+                        "from": 0,
+                        "color": "var(--c-visualization-magenta-05)"
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE",
+                    "thresholdBy": "THRESHOLD_BY_UNSPECIFIED",
+                    "decimal": 0,
+                    "thresholdType": "THRESHOLD_TYPE_RELATIVE",
+                    "legend": {
+                      "isVisible": true,
+                      "columns": [],
+                      "groupByQuery": true,
+                      "placement": "LEGEND_PLACEMENT_AUTO"
+                    },
+                    "legendBy": "LEGEND_BY_GROUPS",
+                    "displaySeriesName": true
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "6eff978f-fca5-445e-9bed-4b6c09ff7525"
+                },
+                "title": "Critical Logs",
+                "definition": {
+                  "dataTable": {
+                    "query": {
+                      "dataprime": {
+                        "dataprimeQuery": {
+                          "text": "source logs |\nfilter $d.codeengine.project != null && $d.codeengine.componentType  != null |\nfilter $d.codeengine.componentType == 'function' |\ncreate Message from $d.message.message |\ncreate Message from $d.message.message |\ncreate Component from $d.codeengine.component |\ncreate Subcomponent from $d.codeengine.subcomponent |\nfilter $m.severity == CRITICAL "
+                        },
+                        "filters": []
+                      }
+                    },
+                    "resultsPerPage": 100,
+                    "rowStyle": "ROW_STYLE_ONE_LINE",
+                    "columns": [
+                      {
+                        "field": "$m.timestamp",
+                        "width": 174
+                      },
+                      {
+                        "field": "$d.Component",
+                        "width": 200
+                      },
+                      {
+                        "field": "$d.Subcomponent"
+                      },
+                      {
+                        "field": "$d.Message",
+                        "width": 470
+                      },
+                      {
+                        "field": "$d",
+                        "width": 600
+                      }
+                    ],
+                    "dataModeType": "DATA_MODE_TYPE_ARCHIVE"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Logs by Level",
+            "description": "Use this section to monitor logs by severity in IBM Cloud.",
+            "collapsed": false,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      },
+      {
+        "id": {
+          "value": "2e35d6d8-1545-4a93-88b1-1d11697e6ea4"
+        },
+        "rows": [
+          {
+            "id": {
+              "value": "d98fa4c3-257b-495b-950a-f92e9c8666f3"
+            },
+            "appearance": {
+              "height": 46
+            },
+            "widgets": [
+              {
+                "id": {
+                  "value": "171894c5-0230-49fa-8222-980883225036"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Project\n\n\nA **project** is a grouping of Code Engine entities such as applications, jobs, functions, fleets, and builds. A project is based on a Kubernetes namespace.\n\nThe name of your project must be unique within your IBM Cloud® resource group, user account, and region.\n\nProjects are used to manage resources and provide access to its entities.\n\nA project provides the following items:\n\n* Provides a unique namespace for entity names.\n* Manages access to project resources (inbound access).\n* Manages access to backing services, registries, and repositories (outbound access).\n* Has an automatically generated certificate for Transport Layer Service (TLS).\n\nTo work with Code Engine components, you must work with the components in the context of a project. From the context of your project, you can create and work with Code Engine components, such as applications, jobs, or functions or their related entities such as access, bindings, or subscriptions.\n\n\n### Applications\n\n\nAn **application**, or app, runs your code to serve HTTP requests. Applications handle HTTP requests.\n\nIn addition to traditional HTTP requests, IBM Cloud® Code Engine also supports applications that use WebSockets as their communications protocol. \n\nThe number of running instances of an app are automatically scaled up or down (to zero) based on incoming requests and your configuration settings. \n\nAn app contains one or more revisions. A revision represents an immutable version of the configuration properties of the app. Each update of an app configuration property creates a new revision of the app.\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "038ae991-ff39-4977-be04-23544ecc971e"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## Terminology\n\n### Jobs\n\nA **job** runs one or more instances of your executable code in parallel.\n\n> Jobs are designed to run one time and exit.\n\nWhen you create a job, you can specify workload configuration information that is used each time that the job is run.\n\n### Functions\n\nA **function** is a stateless code snippet that performs tasks as it is invoked by HTTP requests. With IBM Code Engine functions, you can run your business logic in a scalable and serverless way. IBM Code Engine functions provide an optimized runtime environment to support low latency and rapid scale-out scenarios. Your function code can be written in a managed runtime that includes specific Node.js or Python versions.\n\n### Fleets\n\nA **fleet**, also called a serverless fleet, is a Code Engine compute component that runs one or more instances of user code in parallel to complete a large queue of compute-intensive tasks. Fleets can connect to Virtual Private Clouds to securely exchange user data when connecting to other services. Unlike batch jobs, fleets provide dynamic task queuing and single-tenant isolation, and are compatible with both vCPU and GPUs.\n\n"
+                  }
+                }
+              },
+              {
+                "id": {
+                  "value": "4ed439e9-2178-434d-b967-7479ed345a31"
+                },
+                "title": "New markdown",
+                "definition": {
+                  "markdown": {
+                    "markdownText": "## More information\n\n* [Auditing events for Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-at_events).\n* [Managing projects ](https://cloud.ibm.com/docs/codeengine?topic=codeengine-manage-project).\n* [Writing and viewing logs for apps, jobs, and functions]().\n* [Working with applications (apps) in Code Engine](https://cloud.ibm.com/docs/codeengine?topic=codeengine-application-workloads).\n* [Working with jobs and job runs](https://cloud.ibm.com/docs/codeengine?topic=codeengine-job-plan).\n* [Working with functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fun-work).\n* [Writing and viewing logs for apps, jobs, and functions](https://cloud.ibm.com/docs/codeengine?topic=codeengine-logging).\n* [Setting up observability for fleets]().\n* [Viewing logs and monitoring data for fleets](https://cloud.ibm.com/docs/codeengine?topic=codeengine-fleet-observability-view).\n* [Debugging projects](https://cloud.ibm.com/docs/codeengine?topic=codeengine-troubleshoot-project)\n* [Project Quotas](https://cloud.ibm.com/docs/codeengine?topic=codeengine-limits#project_quotas)\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n"
+                  }
+                }
+              }
+            ]
+          }
+        ],
+        "options": {
+          "custom": {
+            "name": "Appendix",
+            "collapsed": true,
+            "color": {
+              "predefined": "SECTION_PREDEFINED_COLOR_CYAN"
+            }
+          }
+        }
+      }
+    ]
+  },
+  "variables": [],
+  "variablesV2": [],
+  "filters": [
+    {
+      "source": {
+        "logs": {
+          "field": "codeengine.project.keyword",
+          "operator": {
+            "equals": {
+              "selection": {
+                "all": {}
+              }
+            }
+          },
+          "observationField": {
+            "keypath": [
+              "codeengine",
+              "project"
+            ],
+            "scope": "DATASET_SCOPE_USER_DATA"
+          }
+        }
+      },
+      "enabled": true,
+      "collapsed": false,
+      "displayName": "Project",
+      "id": {
+        "value": "a06cc1ef-bf4b-4c88-bca9-06e53471f64a"
+      },
+      "scope": {
+        "allWidgets": {}
+      }
+    },
+    {
+      "source": {
+        "logs": {
+          "field": "codeengine.subcomponent.keyword",
+          "operator": {
+            "equals": {
+              "selection": {
+                "all": {}
+              }
+            }
+          },
+          "observationField": {
+            "keypath": [
+              "codeengine",
+              "subcomponent"
+            ],
+            "scope": "DATASET_SCOPE_USER_DATA"
+          }
+        }
+      },
+      "enabled": true,
+      "collapsed": false,
+      "id": {
+        "value": "6c043b0b-d87c-4558-92cf-c46dd99532a7"
+      },
+      "scope": {
+        "allWidgets": {}
+      }
+    }
+  ],
+  "relativeTimeFrame": {
+    "seconds": 7776000,
+    "nanos": 0
+  },
+  "annotations": [],
+  "off": {},
+  "actions": []
+}
